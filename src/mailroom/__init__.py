@@ -1,2 +1,10 @@
+from mailroom.subscribers import count_by_group, read_subscribers
+
+
 def main() -> None:
-    print("Hello from mailroom!")
+    subscribers: list[dict[str, str]] = read_subscribers("data/subscribers.csv")
+    counts: dict[str, int] = count_by_group(subscribers)
+
+    print(f"Subscribers: {len(subscribers)}")  # NEW: f-string puts a value inside text
+    for group in sorted(counts):  # sorted() on a dict gives its keys in A-Z order
+        print(f"{group}: {counts[group]}")
