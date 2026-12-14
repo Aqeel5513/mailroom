@@ -1,0 +1,33 @@
+[project]
+name = "mailroom"
+version = "0.1.0"
+description = "Mailroom: a Python project managed with uv."
+readme = "README.md"
+authors = [
+    { name = "Aqeel5513", email = "aqeelmemon55@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+mailroom = "mailroom:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
