@@ -39,3 +39,13 @@ def count_by_group(subscribers: list[dict[str, str]]) -> dict[str, int]:
         # .get(group, 0) gives 0 the first time a group is seen, instead of a KeyError.
         counts[group] = counts.get(group, 0) + 1
     return counts
+
+
+def count_consented(subscribers: list[dict[str, str]]) -> int:
+    # Strict rule: only "waitlist form" counts as consent. An empty value, or one like "no",
+    # does not. (A loose `if subscriber["consent"]:` would wrongly count "no" as consent.)
+    consented: int = 0
+    for subscriber in subscribers:
+        if subscriber["consent"] == "waitlist form":
+            consented += 1
+    return consented

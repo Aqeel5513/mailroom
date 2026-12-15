@@ -19,6 +19,16 @@ Check: 8 + 8 + 8 = 24, so every subscriber is in exactly one group.
 How they were counted: a command outside Mailroom (`awk`) counted the lines after the header
 and grouped them by the `group` column. Open the file and count by hand to confirm them yourself.
 
+## Consent
+
+| What | Expected |
+|------|----------|
+| Subscribers who gave consent | **24** |
+
+Rule (decided before the code): a subscriber gave consent only if their `consent` column says
+exactly `waitlist form`, the one source we trust today. "Not empty" is too loose, because a value
+like `no` would count as consent. All 24 rows say `waitlist form`, so the expected number is 24.
+
 ## My prompt
 
 > Mailroom must read my subscribers before it can do anything.
@@ -28,6 +38,7 @@ and grouped them by the `group` column. Open the file and count by hand to confi
 >
 > ```
 > Subscribers: 24
+> Gave consent: 24
 > daily-drinkers: 8
 > gift-buyers: 8
 > tea-curious: 8
@@ -39,6 +50,7 @@ and grouped them by the `group` column. Open the file and count by hand to confi
 > - total subscribers is 24
 > - `daily-drinkers` is 8, `gift-buyers` is 8, `tea-curious` is 8
 > - there are exactly 3 groups
+> - 24 subscribers gave consent (consent is exactly `waitlist form`)
 >
 > Run `uv run python checks.py` first and show me that it fails, because the code does not exist
 > yet. Then write the code: one function that reads the file into a list of records (dicts), and
