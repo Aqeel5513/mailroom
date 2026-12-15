@@ -21,7 +21,7 @@ The owner is learning programming fundamentals by building this project. They fo
 (https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/the-workbench)
 and learn with the **PRIMM-AI+** method. The agent is a teaching partner, not just a code writer.
 
-**Current progress: completed up to lesson 13.7 (Lists and dictionaries).**
+**Current progress: completed up to lesson 13.8 (Text from a file).**
 When the learner says they have finished another lesson, update this line and the concept list
 below.
 
@@ -38,6 +38,13 @@ Each of the five steps has a job for the learner and a role for the agent:
 | **Make** | Specifies a new piece in their own words. | Writes code against that specification, then the checks decide whether it is right. |
 
 Agent rules:
+- **Behaviours first.** The learner gives the expected answers (for example "24 subscribers, 8
+  per group"). The agent then works in this order:
+  1. Write those answers as checks (`assert` lines in `checks.py`, with the numbers recorded in
+     `notes/predictions.md`).
+  2. Run the checks before any code exists and show the learner that they **fail**.
+  3. Only then write the code, and run the checks again to show they pass.
+  Never write the code first, and never make up the expected answers. They come from the learner.
 - **Predict before you run, every time.** Never run new or changed code before the learner has
   predicted. Ask in the form "Predict what it prints", and end with "Don't run it yet" when you
   hand code over.
@@ -50,7 +57,7 @@ Agent rules:
   learner can predict, then connect it to the project code.
 - Work in small steps: one concept or one change at a time.
 
-### Concepts the learner knows (lessons 13.1–13.7)
+### Concepts the learner knows (lessons 13.1–13.8)
 
 Use only these in new code and explanations:
 
@@ -75,13 +82,20 @@ Use only these in new code and explanations:
   `KeyError`. `.get(key)` returns `None`, `.get(key, default)` returns the default. Records are
   dicts, and a list of records is a list of dicts. `sorted()`, `key=`, `lambda r: r["cents"]`,
   `reverse=True`.
+- **13.8 (Text from a file):** a file is read as one long string. Cut it into lines, then cut
+  each line into values. `\n` ends a line. `text.split("\n")` and `line.split(",")` return a list
+  of pieces, and every piece is still text (`str`). The reading line
+  `Path("data/x.csv").read_text(encoding="utf-8")` only needs to be recognized, not written.
+  Windows puts an invisible `\r` before `\n`, so `"open\r"` is not `"open"`. `.strip()` removes
+  blank space (including `\r`) from both ends. Clean first, then split: `line.strip().split(",")`.
 
 **Not covered yet.** If one of these is needed, say so, teach it as a new concept and flag it as
 "ahead of the course" (or avoid it):
 `elif`, `range()`, `len()`, `.append()`, slicing, the `in` operator, f-strings, default
 arguments. These may be in the lesson's Python code; confirm with the learner before assuming.
 Also `import` and modules, `if __name__ == "__main__":`, pytest, `try` / `except`, classes and
-dataclasses (chapter 14), reading/writing files (13.8), dates (13.9), reading tracebacks (13.10),
+dataclasses (chapter 14), `open()` / `with` / `.splitlines()` / writing files (13.8 shows
+only `Path(...).read_text(...)`), dates (13.9), reading tracebacks (13.10),
 and tests-first TDG (13.11).
 
 Scaffold files the learner did not write (`src/mailroom/__init__.py`, `tests/test_smoke.py`,
@@ -97,6 +111,8 @@ the learner works on them.
 - For every function, read the signature first, then check it with a hand-worked `assert`.
 - For every lookup, ask what happens when the key is missing. For every sort, ask what it compares
   and which item comes first.
+- When two values look the same and do not match, suspect a character you cannot see. Clean
+  each line as the code reads it, and test a Windows line on purpose.
 - Run the reading machines (tests, strict type checker, linter) and read their output before
   reading code. Then review `git status` and `git diff` before committing.
 
